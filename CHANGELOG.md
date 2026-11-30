@@ -7,6 +7,23 @@
 
 ---
 
+## 2026-11-30 — Dependabot 상향(ruff·GitHub Actions)
+
+### Changed (변경)
+
+- ruff `0.17.3` → `0.17.6`(Dependabot #3). `skeleton/requirements.lock` 을 `scripts/lock.py` 로 다시 만들었다. 기준 시각 `2026-11-25T00:00:00Z` 는 그대로이며 다른 패키지 변경은 없다.
+- GitHub Actions checkout `v5.1.0` → `v7.0.1`, setup-python `v6.3.0` → `v7.1.0`. 템플릿 CI 는 Dependabot #1 로, 생성 프로젝트 CI(`skeleton/.github/workflows/ci.yml`)는 같은 SHA 로 손으로 맞췄다. 두 SHA 가 공식 릴리스 태그의 커밋임을 확인하였고, 워크플로가 쓰는 입력(`persist-credentials`·`python-version-file`·`cache`·`cache-dependency-path`)은 새 메이저에서도 유지된다.
+
+### 보류
+
+- Dependabot #2 `common-layer` 묶음(sqlalchemy `2.1.9`·pydantic `2.14.4`·pydantic-settings `2.16.3`·nh3 `0.3.8`): 원본 저장소 `fastapi-react-pg-starter` 가 아직 이전 핀이라 병합하지 않았다(AGENTS 「버전 상향」).
+
+### 검증
+
+- 임시 스캐폴드(`--skip-db --skip-install`) 생성물(Python 3.13.14): `pip install --require-hashes -r requirements.lock`·`pip check`·`ruff check` 통과, `pytest -W error::DeprecationWarning` 278 passed, `tailwind.sh` 빌드, 잔여 토큰 없음, `.env` 키 집합 = `.env.example`. 템플릿 오염 없음.
+- `scripts/lock.py --check` 일치, `pip-audit` 취약점 없음, 워크플로 YAML 파싱.
+- 미검증: GitHub Actions 실행.
+
 ## 2026-11-26 — 공개 저장소 보안 점검 반영
 
 영역별 보안 점검(비밀값·이력, 운영 단서, 인증, XSS·CSRF, 업로드, 권한, 설정·배포, 스크립트, 공급망, DB·주입) 결과를 반영하였다. 아래는 영향 범위와 조치만 적는다.

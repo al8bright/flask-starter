@@ -259,7 +259,7 @@ python tools\check_projects.py --audit --files --output 점검.md      # 경로�
 | Python 패키지 | `==` **정확 고정** (재현성 우선) — 사람이 고치는 입력 | flask `3.1.3`, werkzeug `3.1.9`, sqlalchemy `2.1.8` 등 20개(전이 의존성 werkzeug·jinja2·markupsafe·itsdangerous 포함) | [`requirements.txt`](skeleton/requirements.txt) |
 | Python 설치 lock | 전이 의존성까지 정확 버전 + SHA-256 해시, Windows·macOS·Linux 공용. 설치는 언제나 `pip install --require-hashes -r requirements.lock` | uv `0.13.10` 으로 생성, 기준 시각 `2026-11-25T00:00:00Z` | [`requirements.lock`](skeleton/requirements.lock) ← [`scripts/lock.py`](skeleton/scripts/lock.py) · `versions.env` 의 `LOCK_EXCLUDE_NEWER` |
 | CI 도구 | 정확 핀 + 해시 lock(pip 자체 포함) | pip-audit `2.10.1`, uv `0.13.10` | [`requirements-ci.txt`](skeleton/.github/requirements-ci.txt) → `requirements-ci.lock` |
-| GitHub Actions | 전체 커밋 SHA + `# vX.Y.Z` 주석, `persist-credentials: false` | checkout `v5.1.0`, setup-python `v6.3.0` | 두 워크플로 · [`dependabot.yml`](.github/dependabot.yml) |
+| GitHub Actions | 전체 커밋 SHA + `# vX.Y.Z` 주석, `persist-credentials: false` | checkout `v7.0.1`, setup-python `v7.1.0` | 두 워크플로 · [`dependabot.yml`](.github/dependabot.yml) |
 | Tailwind CSS | standalone CLI 정확 버전 + SHA-256 검증(실행마다) | `4.3.5` | `versions.env` + [`tailwind-sha256sums.txt`](skeleton/scripts/tailwind-sha256sums.txt) |
 | htmx | 벤더링 | `2.0.11` | `versions.env` + `skeleton/app/static/js/htmx.min.js` |
 | PostgreSQL | 고정 없음 | 16+ 권장(CI 는 `postgres:16` 을 digest 로 고정) | — |

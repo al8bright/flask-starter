@@ -330,7 +330,7 @@ CI 와 같은 검사다 — `pytest.ini` 의 `filterwarnings` 가 `DeprecationWa
 | waitress (운영 WSGI) | `== 3.0.2` | nh3 (본문 HTML 정화) | `== 0.3.7` |
 | gunicorn (운영 WSGI, Windows 제외) | `== 27.0.1` | pillow (업로드 이미지 재인코딩) | `== 13.0.0` |
 | sqlalchemy | `== 2.1.8` | pytest | `== 9.2.0` |
-| alembic | `== 1.20.1` | ruff | `== 0.17.3` |
+| alembic | `== 1.20.1` | ruff | `== 0.17.6` |
 | psycopg2-binary | `== 2.9.13` | jinja2 (Flask 하위 — 직접 고정) | `== 3.1.6` |
 | markupsafe (Flask 하위 — 직접 고정) | `== 3.0.4` | itsdangerous (Flask 하위 — 직접 고정) | `== 2.2.0` |
 
