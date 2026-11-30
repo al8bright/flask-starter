@@ -22,7 +22,8 @@
 
 - 임시 스캐폴드(`--skip-db --skip-install`) 생성물(Python 3.13.14): `pip install --require-hashes -r requirements.lock`·`pip check`·`ruff check` 통과, `pytest -W error::DeprecationWarning` 278 passed, `tailwind.sh` 빌드, 잔여 토큰 없음, `.env` 키 집합 = `.env.example`. 템플릿 오염 없음.
 - `scripts/lock.py --check` 일치, `pip-audit` 취약점 없음, 워크플로 YAML 파싱.
-- 미검증: GitHub Actions 실행.
+- GitHub Actions: push 후 Template CI(`76e4f1a`) 10개 잡 모두 통과 — PS 구문, Windows·Ubuntu·macOS 스캐폴드, 의존성 감사, lock 정합, PostgreSQL 마이그레이션, 벤더 자산, 도구 테스트, bash 구문.
+- 미검증: 생성 프로젝트 CI(`skeleton/.github/workflows/ci.yml`)의 실제 실행.
 
 ## 2026-11-26 — 공개 저장소 보안 점검 반영
 
