@@ -18,9 +18,26 @@ EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 EMAIL_MAX_LENGTH = 254
 
 
-def _checked_new_password(v: str) -> str:
+def checked_new_password(v: str) -> str:
     """새 비밀번호 정책(core.security.validate_new_password)을 HTTP 입력에 적용한다 — 위반은 422."""
     validate_new_password(v)
+    return v
+
+
+def checked_new_username(v: str) -> str:
+    """새로 만드는 계정의 아이디 규칙(USERNAME_PATTERN) — 회원가입·관리자 사용자 추가가 함께 쓴다."""
+    if not USERNAME_PATTERN.fullmatch(v):
+        raise ValueError("아이디는 영문 소문자·숫자로 시작하는 4~30자(영문 소문자·숫자·_·-·.)여야 합니다.")
+    return v
+
+
+def checked_email(v: str) -> str:
+    """이메일 정규화(소문자)·최소 형식 검사 — 회원가입·관리자 사용자 추가가 함께 쓴다."""
+    # 비교·중복 검사가 대소문자에 흔들리지 않게 소문자로 정규화해 저장한다.
+    v = v.strip().lower()
+    # 이메일도 관리자 화면에 그대로 실린다 — 양방향 재정렬 문자 등 서식 문자를 아이디와 같이 거부한다.
+    if has_unsafe_text_chars(v) or not EMAIL_PATTERN.fullmatch(v):
+        raise ValueError("이메일 형식이 올바르지 않습니다.")
     return v
 
 
@@ -55,24 +72,17 @@ class RegisterRequest(BaseModel):
     @field_validator("username")
     @classmethod
     def username_format(cls, v: str) -> str:
-        if not USERNAME_PATTERN.fullmatch(v):
-            raise ValueError("아이디는 영문 소문자·숫자로 시작하는 4~30자(영문 소문자·숫자·_·-·.)여야 합니다.")
-        return v
+        return checked_new_username(v)
 
     @field_validator("email")
     @classmethod
     def email_format(cls, v: str) -> str:
-        # 비교·중복 검사가 대소문자에 흔들리지 않게 소문자로 정규화해 저장한다.
-        v = v.strip().lower()
-        # 이메일도 관리자 화면에 그대로 실린다 — 양방향 재정렬 문자 등 서식 문자를 아이디와 같이 거부한다.
-        if has_unsafe_text_chars(v) or not EMAIL_PATTERN.fullmatch(v):
-            raise ValueError("이메일 형식이 올바르지 않습니다.")
-        return v
+        return checked_email(v)
 
     @field_validator("password")
     @classmethod
     def password_policy(cls, v: str) -> str:
-        return _checked_new_password(v)
+        return checked_new_password(v)
 
 
 class PasswordChangeRequest(BaseModel):
@@ -84,7 +94,7 @@ class PasswordChangeRequest(BaseModel):
     @field_validator("new_password")
     @classmethod
     def new_password_policy(cls, v: str) -> str:
-        return _checked_new_password(v)
+        return checked_new_password(v)
 
 
 class TokenResponse(BaseModel):

@@ -7,6 +7,14 @@
 
 ---
 
+## 2026-12-05 — 공통 계층 재복사(관리자 사용자 추가)
+
+원본 `fastpg-vite` 가 관리자 사용자 추가(`admin_service.create_user`, `AdminUserCreate`)를 더해 공통 계층 3개 파일(`app/schemas/admin.py`·`app/schemas/user.py`·`app/services/admin_service.py`)을 다시 복사했다. 이 템플릿의 관리자 화면에는 사용자 추가를 붙이지 않았다(`skeleton/PLAN.md` 의 사용자 생성 항목 그대로).
+
+- 검증: pytest 278 통과, ruff 통과, `tools/check_common_layer.py` 공통 계층 동일.
+
+---
+
 ## 2026-12-05 — 공통 계층 재복사(공통 백엔드 양방향 동기화)
 
 원본 `fastpg-vite` 가 형제 `fastpg-next` 의 회원가입·본인 비밀번호 변경 기능을 합쳤다. 공통 계층 7개 파일(`config.py`·`models/user.py`·`schemas/admin.py`·`schemas/user.py`·`services/admin_service.py`·`session_service.py`·`user_service.py`)과 마이그레이션 `alembic/versions/0006_user_email.py` 를 다시 복사하였다. DB 스키마가 바뀐다(`users.email`, `hashed_password` NULL 허용).

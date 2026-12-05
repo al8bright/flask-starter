@@ -3,7 +3,9 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.user import EMAIL_MAX_LENGTH, checked_email, checked_new_password, checked_new_username
 
 # UserRole(models/user.py) 값과 같아야 한다.
 RoleValue = Literal["user", "admin"]
@@ -39,6 +41,36 @@ class AdminUserRead(BaseModel):
     is_active: bool
     created_at: datetime
     active_session_count: int
+
+
+class AdminUserCreate(BaseModel):
+    """관리자 사용자 추가 (POST /admin/users) — 회원가입을 닫은 사이트(fastpg-vite)의 계정 발급 경로.
+
+    아이디·이메일·비밀번호 규칙은 회원가입(RegisterRequest)과 같다. 이메일은 선택이다(업무 계정은 없을 수 있다).
+    """
+
+    username: str = Field(min_length=4, max_length=30)
+    password: str = Field(min_length=1, max_length=128)
+    role: RoleValue = "user"
+    email: str | None = Field(None, max_length=EMAIL_MAX_LENGTH)
+
+    @field_validator("username")
+    @classmethod
+    def username_format(cls, v: str) -> str:
+        return checked_new_username(v)
+
+    @field_validator("password")
+    @classmethod
+    def password_policy(cls, v: str) -> str:
+        return checked_new_password(v)
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, v: str | None) -> str | None:
+        # 빈 문자열은 "이메일 없음" 으로 본다 — 폼이 빈 칸을 그대로 보내도 422 가 되지 않게 한다.
+        if v is None or not v.strip():
+            return None
+        return checked_email(v)
 
 
 class AdminUserUpdate(BaseModel):

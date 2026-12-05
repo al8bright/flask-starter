@@ -156,6 +156,21 @@ def _get_user(db: Session, user_id: int) -> User:
     return user
 
 
+def create_user(
+    db: Session, *, actor_id: int | None, username: str, password: str, role: str, email: str | None
+) -> AdminUserRead:
+    """관리자 사용자 추가 — 회원가입 없이 계정을 발급한다. actor_id 는 요청한 관리자(None 이면 시스템 작업).
+
+    중복은 user_service.create_user 의 ServiceError("user_exists" | "email_exists", 409)를 그대로 낸다.
+    ALLOW_SIGNUP 과 무관하다(가입을 닫은 사이트의 발급 경로다).
+    """
+    user = user_service.create_user(db, username=username, password=password, role=UserRole(role), email=email)
+    audit.info(
+        "관리자 사용자 추가: actor_id=%s user_id=%s username=%r role=%s", actor_id, user.id, user.username, user.role
+    )
+    return _user_read(user, 0)
+
+
 def update_user(
     db: Session, *, actor_id: int | None, user_id: int, role: str | None, is_active: bool | None
 ) -> AdminUserRead:
