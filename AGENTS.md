@@ -17,7 +17,7 @@
 | `scaffold.ps1` · `scaffold.sh` | 새 프로젝트 생성 스크립트(Windows · macOS/Linux/Git Bash) — **두 판의 동작을 항상 같게** 유지한다 |
 | `skeleton/` | 새 프로젝트가 받는 골격 전체(Flask + Jinja + htmx + PostgreSQL, Tailwind standalone). 스캐폴드는 이 폴더만 복사한다 |
 | `skeleton/ARCHITECTURE.md` | 생성 프로젝트의 아키텍처 기준(SSOT)과 ★핵심 MUST 요약. 공통 코드 주석이 형제 템플릿의 § 번호를 참조하므로 절 번호를 형제와 같게 둔다 |
-| `skeleton/app/` 의 공통 계층 | `config.py`·`cli.py`·`core/`·`db/`·`models/`·`schemas/`·`services/` 와 `skeleton/alembic/` — `fastapi-react-pg-starter` 의 `skeleton/backend/` 에서 **파일 그대로 복사**한 것(아래 「공통 계층」) |
+| `skeleton/app/` 의 공통 계층 | `config.py`·`cli.py`·`core/`·`db/`·`models/`·`schemas/`·`services/` 와 `skeleton/alembic/` — `fastpg-vite` 의 `skeleton/backend/` 에서 **파일 그대로 복사**한 것(아래 「공통 계층」) |
 | `skeleton/.claude/skills/` | 생성 프로젝트용 작업 스킬 — 이 저장소에서도 `skeleton/` 을 고칠 때 참고한다(특히 `stack-versions`) |
 | `skeleton/.github/` | 생성 프로젝트 CI(`workflows/ci.yml`)·PS 5.1 구문 검사 스크립트·PR 템플릿 |
 | `.github/` | 이 템플릿 저장소의 CI(`workflows/template-ci.yml`)와 같은 PS 5.1 구문 검사 스크립트 |
@@ -53,10 +53,10 @@
 
 ### 공통 계층
 
-- `fastapi-react-pg-starter/skeleton/backend/` → 이 저장소 `skeleton/` 으로 **단방향 추적**한다. ⛔ 이 저장소에서 공통 파일을 고치지 않는다 — 버그를 찾으면 원본 저장소에서 고치도록 보고하고, 원본이 바뀌면 파일을 다시 복사한다.
+- `fastpg-vite/skeleton/backend/` → 이 저장소 `skeleton/` 으로 **단방향 추적**한다. ⛔ 이 저장소에서 공통 파일을 고치지 않는다 — 버그를 찾으면 원본 저장소에서 고치도록 보고하고, 원본이 바뀌면 파일을 다시 복사한다.
 - 대상: `app/__init__.py`·`app/config.py`·`app/cli.py`·`app/core/`·`app/db/`·`app/models/`·`app/schemas/`·`app/services/`·`alembic/`·`alembic.ini`, 테스트 `media_factory.py`·`test_cli.py`·`test_config.py`·`test_login_throttle.py`·`test_sanitize.py`·`test_storage.py`. 프레임워크(FastAPI·Flask)에 묶인 코드는 공통 계층에 없다.
 - 원본에서 다시 복사하면 이 저장소 웹 계층(`app/web/`·`app/dependencies.py`·`app/main.py`)과 테스트가 새 서비스 시그니처에 맞는지 확인한다. 설정 키가 바뀌었으면 `.env.example` 과 두 스캐폴드의 `.env` 생성 블록도 고친다.
-- 동일성 확인(저장소 루트) — 원본 기본 위치는 이 저장소 옆 `../fastapi-react-pg-starter` 다. 종료 코드 0 같음, 1 차이, 2 원본 없음.
+- 동일성 확인(저장소 루트) — 원본 기본 위치는 이 저장소 옆 `../fastpg-vite` 다. 종료 코드 0 같음, 1 차이, 2 원본 없음.
   대상 목록은 `tools/check_common_layer.py` 의 `COMMON_PATHS` 에 있으며, 위 「대상」을 바꾸면 함께 고친다.
 
 ```powershell

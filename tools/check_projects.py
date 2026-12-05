@@ -2,7 +2,7 @@
 
 여러 프로젝트를 함께 관리할 때 같은 보안 업데이트를 따로 하거나, 한쪽만 스타터 수정을 놓치는 일을 줄이려는 도구다.
 저장소도 프로젝트도 고치지 않는다(읽기 전용). 표준 라이브러리만 쓰므로 설치 없이 Python 3.13 으로 실행한다.
-형제 템플릿(fastapi-react-pg-starter)의 tools/check_projects.py 를 평면 구조(app/·alembic/·tests/ 가 루트)에
+형제 템플릿(fastpg-vite)의 tools/check_projects.py 를 평면 구조(app/·alembic/·tests/ 가 루트)에
 맞춘 판이다.
 
     python tools/check_projects.py ../project-a ../project-b

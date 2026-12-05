@@ -7,6 +7,23 @@
 
 ---
 
+## 2026-12-05 — 공통 계층 원본 저장소 이름 변경 반영
+
+공통 계층 원본인 형제 템플릿의 저장소 이름이 `fastapi-react-pg-starter` 에서 `fastpg-vite` 로 바뀌었다(Next.js 판은 `fastpg-next`).
+
+### Changed (변경)
+
+- `tools/check_common_layer.py` 의 원본 기본 위치를 `../fastpg-vite` 로 바꿨다. 옛 폴더 이름으로 둔 환경에서는 `--source` 로 경로를 지정한다.
+- `AGENTS.md`·`CLAUDE.md`·`README.md`·`skeleton/ARCHITECTURE.md`·`tools/check_projects.py` 주석·`.github/dependabot.yml`·`template-ci.yml` 주석의 원본 이름을 바꿨다.
+- 이전 CHANGELOG 항목, `docs/archive/`·`docs/reviews/`, `TODO.md` 의 날짜가 붙은 결정 사항과 완료 항목은 시점 기록이라 옛 이름을 그대로 둔다.
+
+### 검증
+
+- `python -B -m unittest discover -s tools` 통과.
+- `tools/check_common_layer.py --source ../fastapi-react-pg-starter`(폴더 이름 변경 전 경로) 결과 공통 계층 동일.
+
+---
+
 ## 2026-11-30 — Dependabot 상향(ruff·GitHub Actions)
 
 ### Changed (변경)

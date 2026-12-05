@@ -2,7 +2,7 @@ name: Template CI
 
 # 이 워크플로는 "스캐폴드 스크립트 자체"와 그 생성물을 검증한다.
 # skeleton/.github/workflows/ci.yml 은 *생성된 프로젝트* 용이라 템플릿 리포에서는 돌지 않는다.
-# 공통 계층(fastapi-react-pg-starter)과의 동일성은 원본이 비공개 저장소라 여기서 검사하지 않는다
+# 공통 계층(fastpg-vite)과의 동일성은 원본이 비공개 저장소라 여기서 검사하지 않는다
 # — 로컬에서 tools/check_common_layer.py 로 확인한다(AGENTS.md 「공통 계층」).
 #
 # 공급망 고정: 액션은 전체 커밋 SHA(주석은 태그), 서비스 이미지는 digest(주석은 태그)로 고정한다.

@@ -1,10 +1,10 @@
-"""공통 계층 동일성 검사 — skeleton/ 의 공통 파일이 원본(fastapi-react-pg-starter)과 바이트 단위로 같은지 확인한다.
+"""공통 계층 동일성 검사 — skeleton/ 의 공통 파일이 원본(fastpg-vite)과 바이트 단위로 같은지 확인한다.
 
 공통 계층은 원본 → 이 저장소로 단방향 추적한다(AGENTS.md 「공통 계층」). 이 저장소에서 공통 파일을 고쳤거나
 원본이 바뀌었는데 다시 복사하지 않았으면 차이가 난다. 원본이 비공개 저장소라 Template CI 에서는 돌리지 않는다.
 읽기 전용이며 표준 라이브러리만 쓴다.
 
-    python tools/check_common_layer.py                      # 원본 기본 위치: 이 저장소 옆 ../fastapi-react-pg-starter
+    python tools/check_common_layer.py                      # 원본 기본 위치: 이 저장소 옆 ../fastpg-vite
     python tools/check_common_layer.py --source <원본 저장소>
 
 종료 코드: 0 같음, 1 차이 있음, 2 원본을 찾지 못함.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKELETON = ROOT / "skeleton"
-DEFAULT_SOURCE = ROOT.parent / "fastapi-react-pg-starter"
+DEFAULT_SOURCE = ROOT.parent / "fastpg-vite"
 SOURCE_SUBDIR = Path("skeleton") / "backend"
 
 # 원본 skeleton/backend/ 와 이 저장소 skeleton/ 에서 같은 상대 경로를 갖는 공통 계층.
@@ -80,7 +80,7 @@ def compare(skeleton: Path, source: Path, paths: tuple[str, ...] = COMMON_PATHS)
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="skeleton/ 의 공통 계층이 원본 저장소와 같은지 검사한다.")
     parser.add_argument(
-        "--source", type=Path, default=DEFAULT_SOURCE, help="원본 저장소 루트(fastapi-react-pg-starter)"
+        "--source", type=Path, default=DEFAULT_SOURCE, help="원본 저장소 루트(fastpg-vite)"
     )
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):

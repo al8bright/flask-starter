@@ -38,7 +38,7 @@ flask-starter/
 
 ### 적용 대상
 
-같은 공통 계층(모델·서비스·마이그레이션)을 쓰는 FastAPI 형제 템플릿(`fastapi-react-pg-starter` 등)과 화면 방식이 다르다.
+같은 공통 계층(모델·서비스·마이그레이션)을 쓰는 FastAPI 형제 템플릿(`fastpg-vite` 등)과 화면 방식이 다르다.
 
 | | 이 템플릿 (Flask + Jinja) | FastAPI + SPA 형제 템플릿 |
 |---|---|---|
@@ -206,14 +206,14 @@ HTTPS 를 끝내는 리버스 프록시 뒤라면 `TRUSTED_PROXY_HOPS=1` 도 둔
 ## 공통 계층
 
 `skeleton/app/` 의 `config.py`·`cli.py`·`core/`·`db/`·`models/`·`schemas/`·`services/` 와 `skeleton/alembic/` 은
-형제 템플릿 `fastapi-react-pg-starter`(비공개 저장소)의 `skeleton/backend/` 에서 파일 그대로 가져왔다(공통 테스트·`alembic.ini` 를 포함한 전체 목록은 [`tools/check_common_layer.py`](tools/check_common_layer.py) 의 `COMMON_PATHS`).
+형제 템플릿 `fastpg-vite`(비공개 저장소)의 `skeleton/backend/` 에서 파일 그대로 가져왔다(공통 테스트·`alembic.ini` 를 포함한 전체 목록은 [`tools/check_common_layer.py`](tools/check_common_layer.py) 의 `COMMON_PATHS`).
 이 저장소는 원본을 **단방향으로 추적**하고 공통 파일을 직접 고치지 않는다 — Flask 전용 코드는 `app/web/`·`app/dependencies.py`·`app/main.py` 에만 있다.
 그래서 서비스·모델 규칙과 DB 스키마가 형제 템플릿과 같고, 한쪽에서 만든 데이터를 다른 쪽 화면으로 옮기기 쉽다.
 
 동일성은 [`tools/check_common_layer.py`](tools/check_common_layer.py) 로 확인한다. 원본이 비공개 저장소라 템플릿 CI 에서는 돌지 않으므로, 원본을 이 저장소 옆에 두고 로컬에서 실행한다.
 
 ```powershell
-python -B tools\check_common_layer.py          # 기본 원본 위치: ..\fastapi-react-pg-starter (다르면 --source)
+python -B tools\check_common_layer.py          # 기본 원본 위치: ..\fastpg-vite (다르면 --source)
 ```
 
 종료 코드는 `0` 같음, `1` 차이 있음(파일 목록 출력), `2` 원본을 찾지 못함이다. 줄바꿈(CRLF/LF) 차이는 무시한다.
