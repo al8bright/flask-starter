@@ -255,10 +255,18 @@ def revoke_by_id(db: Session, session_id: int) -> bool:
     return True
 
 
-def revoke_all_for_user(db: Session, user_id: int, *, commit: bool = True) -> int:
-    """사용자의 살아 있는 세션을 모두 폐기하고 개수를 돌려준다 (비활성화·관리자 일괄 폐기)."""
+def revoke_all_for_user(
+    db: Session, user_id: int, *, commit: bool = True, except_session_id: int | None = None
+) -> int:
+    """사용자의 살아 있는 세션을 모두 폐기하고 개수를 돌려준다 (비활성화·관리자 일괄 폐기).
+
+    except_session_id 를 주면 그 세션만 남긴다 — 본인 비밀번호 변경에서 지금 쓰는 기기는 유지한다.
+    """
+    conditions = [AuthSession.user_id == user_id, active_session_filter()]
+    if except_session_id is not None:
+        conditions.append(AuthSession.id != except_session_id)
     sessions = (
-        db.execute(select(AuthSession).where(AuthSession.user_id == user_id, active_session_filter()))
+        db.execute(select(AuthSession).where(*conditions))
         .scalars()
         .all()
     )

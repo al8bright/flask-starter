@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     login_max_failures: int = 5
     login_lockout_minutes: int = 15
 
+    # 회원가입(POST /auth/register) 허용 여부 — 끄면 403(signup_disabled)이다(계정은 운영 CLI·시드로 만든다).
+    # 기본은 꺼 둔다(가입은 켤 때만 열린다). 템플릿별 기본값은 backend/.env.example 이 정한다 —
+    # fastpg-next(외부 홈페이지)는 true, fastpg-vite(업무용·비공개 회원)는 false.
+    allow_signup: bool = False
+
     # refresh 토큰 전달 방식 (§9) — 같은 백엔드 코드가 두 종류의 프론트엔드를 섬긴다.
     # - "cookie": 백엔드가 httpOnly 쿠키(path=/api/v1/auth)로 직접 심는다. 브라우저 SPA 용이며
     #             refresh 토큰이 JS 에 노출되지 않는다. 안전한 쪽이 기본값이다.

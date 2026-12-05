@@ -1,6 +1,7 @@
 """사용자 모델 (ARCHITECTURE.md §8).
 
 자체 계정 인증용 users 테이블. role 로 일반/관리자를 구분한다.
+회원가입(§9)으로 만든 계정은 email 을 갖고, 시드·CLI 로 만든 관리자는 email 이 없을 수 있다.
 """
 import enum
 from datetime import datetime
@@ -24,7 +25,12 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(50), unique=True, index=True)
-    hashed_password: Mapped[str] = mapped_column(String(255))
+    # 가입 때 받는 이메일(소문자 정규화, 인증하지 않는다). 시드·CLI 계정은 NULL 일 수 있다 —
+    # unique 인덱스는 NULL 을 여러 개 허용한다(PostgreSQL·SQLite 공통).
+    email: Mapped[str | None] = mapped_column(String(254), unique=True, index=True, nullable=True)
+    # NULL = 비밀번호 없는 계정. SSO 로만 로그인하는 계정을 받을 자리다(§9 "SSO 도입 시 확장").
+    # 비밀번호 로그인은 NULL 계정을 항상 거부한다(user_service.authenticate).
+    hashed_password: Mapped[str | None] = mapped_column(String(255), nullable=True)
     role: Mapped[str] = mapped_column(
         String(20), default=UserRole.USER.value, server_default=UserRole.USER.value
     )

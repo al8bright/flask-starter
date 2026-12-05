@@ -339,7 +339,7 @@ class Order(Base):
 | 테이블 | 리비전 | 용도 |
 |--------|--------|------|
 | `app_meta` | `0001_initial` | 연결 확인용 샘플(`/api/v1/health/db`) |
-| `users` | `0002_users` | 자체 계정 — `username`(unique)·`hashed_password`(bcrypt)·`role`(`user`/`admin`)·`is_active` |
+| `users` | `0002_users` · `0006_user_email` | 자체 계정 — `username`(unique)·`email`(unique, NULL 허용 — 이 템플릿은 가입 경로가 없어 보통 비어 있다)·`hashed_password`(bcrypt, **NULL 허용** — SSO 전용 계정의 자리, 비밀번호 로그인은 거부)·`role`(`user`/`admin`)·`is_active` |
 | `auth_sessions`, `login_throttles` | `0003_auth_sessions` · `0005_login_throttle_per_ip` | 로그인 세션(토큰 해시만 저장), (아이디, 접속 IP)별·아이디 전체 합산(`client_ip="*"`) 로그인 실패 카운터 (§9) |
 | `notices` | `0004_notices_banners` | 공지 — `body_html`(저장 시 정화), `is_pinned`, `is_published`, `published_at`(처음 게시 때 1회), `view_count`, `author_id`(FK users, `SET NULL`) |
 | `notice_attachments` | 〃 | 공지 첨부 — `notice_id`(FK, `CASCADE`), `storage_key`(private 키), `original_name`, `content_type`, `size_bytes`. 공지당 최대 10개 |
@@ -665,7 +665,7 @@ def _clear_settings_cache():
 
 ## 21. 생성 직후 확인과 배포 전 체크리스트
 
-저장소 구조, 앱 골격, Alembic 초기 마이그레이션(`0001`~`0005`), 인증 흐름, 화면, 테스트, CI 는 **스캐폴드가 이미 만들어 두었다.** ⛔ `alembic init`·골격 재생성을 하지 않는다. 아래 첫 목록은 할 일이 아니라 **동작 확인**이다.
+저장소 구조, 앱 골격, Alembic 초기 마이그레이션(`0001`~`0006`), 인증 흐름, 화면, 테스트, CI 는 **스캐폴드가 이미 만들어 두었다.** ⛔ `alembic init`·골격 재생성을 하지 않는다. 아래 첫 목록은 할 일이 아니라 **동작 확인**이다.
 
 ### 생성 직후 확인
 

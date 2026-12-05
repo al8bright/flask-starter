@@ -34,6 +34,7 @@ class DashboardRead(BaseModel):
 class AdminUserRead(BaseModel):
     id: int
     username: str
+    email: str | None
     role: str
     is_active: bool
     created_at: datetime

@@ -7,6 +7,29 @@
 
 ---
 
+## 2026-12-05 — 공통 계층 재복사(공통 백엔드 양방향 동기화)
+
+원본 `fastpg-vite` 가 형제 `fastpg-next` 의 회원가입·본인 비밀번호 변경 기능을 합쳤다. 공통 계층 7개 파일(`config.py`·`models/user.py`·`schemas/admin.py`·`schemas/user.py`·`services/admin_service.py`·`session_service.py`·`user_service.py`)과 마이그레이션 `alembic/versions/0006_user_email.py` 를 다시 복사하였다. DB 스키마가 바뀐다(`users.email`, `hashed_password` NULL 허용).
+
+### Changed (변경)
+
+- 이 템플릿에는 가입·비밀번호 변경 화면이 없다. 공통 설정 `ALLOW_SIGNUP` 의 코드 기본값이 `false` 로 바뀌었고 이 템플릿은 그 키를 쓰지 않는다.
+- 비밀번호 없는 계정(`hashed_password` NULL — SSO 자리)은 로그인에서 미존재 계정과 같이 거부된다(공통 `user_service.authenticate`).
+- `skeleton/ARCHITECTURE.md` 의 `users` 표·초기 마이그레이션 범위(`0001`~`0006`)를 고쳤다. `skeleton/.env.example` 의 로그인 잠금 설명이 계정 단위로 남아 있던 것을 (아이디, 접속 IP) 단위로 고쳤다(2026-11-26 반영 때 빠진 문구).
+
+### 이미 생성한 프로젝트에 옮길 때
+
+- 공통 파일을 교체한 뒤 `alembic upgrade head` 로 `0006_user_email` 을 적용한다(`0005_login_throttle_per_ip` 다음).
+
+### 검증
+
+- `tools/check_common_layer.py` 공통 계층 동일, `python -B -m unittest discover -s tools` 통과.
+- skeleton 사본(Python 3.13, `requirements.lock` 해시 설치): `pytest -W error::DeprecationWarning` 278건 통과, `ruff check` 경고 0.
+- 마이그레이션은 원본과 같은 파일로 PostgreSQL 18 에서 `0005_login_throttle_per_ip`(행 있음) → `0006` 적용과 왕복(`downgrade base` → `upgrade head` → `check`)을 확인하였다(`fastpg-vite` CHANGELOG 같은 날 항목).
+- **미검증**: 임시 스캐폴드 전체 실행(공통 계층 파일과 문서만 바뀌었다), Windows, 템플릿 CI(push 뒤 확인).
+
+---
+
 ## 2026-12-05 — 공통 계층 원본 저장소 이름 변경 반영
 
 공통 계층 원본인 형제 템플릿의 저장소 이름이 `fastapi-react-pg-starter` 에서 `fastpg-vite` 로 바뀌었다(Next.js 판은 `fastpg-next`).

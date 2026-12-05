@@ -110,6 +110,7 @@ def _user_read(user: User, session_count: int) -> AdminUserRead:
     return AdminUserRead(
         id=user.id,
         username=user.username,
+        email=user.email,
         role=user.role,
         is_active=user.is_active,
         created_at=user.created_at,
@@ -121,7 +122,8 @@ def list_users(db: Session, *, q: str | None, role: str | None, page: int, size:
     conditions = []
     q = (q or "").strip()
     if q:
-        conditions.append(User.username.ilike(f"%{_escape_like(q)}%", escape="\\"))
+        pattern = f"%{_escape_like(q)}%"
+        conditions.append(or_(User.username.ilike(pattern, escape="\\"), User.email.ilike(pattern, escape="\\")))
     if role:
         conditions.append(User.role == role)
     counts = _session_counts_subquery()

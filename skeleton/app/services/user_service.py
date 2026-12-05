@@ -53,18 +53,30 @@ def get_by_id(db: Session, user_id: int) -> User | None:
     return db.get(User, user_id)
 
 
+def get_by_email(db: Session, email: str) -> User | None:
+    return db.execute(select(User).where(User.email == email)).scalar_one_or_none()
+
+
 def create_user(
     db: Session,
     *,
     username: str,
     password: str,
     role: UserRole = UserRole.USER,
+    email: str | None = None,
 ) -> User:
+    """사용자를 만든다. 중복이면 ServiceError("user_exists" | "email_exists") — HTTP 는 409 다.
+
+    email 은 호출부가 정규화(소문자)한 값을 넘긴다(HTTP 입력은 RegisterRequest 가 정규화한다).
+    """
     validate_new_password(password)
     if get_by_username(db, username) is not None:
-        raise ServiceError("user_exists", "이미 존재하는 사용자입니다.")
+        raise ServiceError("user_exists", "이미 사용 중인 아이디입니다.")
+    if email is not None and get_by_email(db, email) is not None:
+        raise ServiceError("email_exists", "이미 가입된 이메일입니다.")
     user = User(
         username=username,
+        email=email,
         hashed_password=hash_password(password),
         role=role.value,
     )
@@ -73,11 +85,53 @@ def create_user(
         db.commit()
     except IntegrityError as e:
         # 사전 조회(check)와 INSERT 사이의 동시 요청 레이스 — unique 제약 위반을
-        # unhandled 500 대신 기존 도메인 에러로 변환한다.
+        # unhandled 500 대신 기존 도메인 에러로 변환한다(아이디·이메일 중 어느 쪽인지는 구분하지 않는다).
         db.rollback()
-        raise ServiceError("user_exists", "이미 존재하는 사용자입니다.") from e
+        raise ServiceError("user_exists", "이미 사용 중인 아이디 또는 이메일입니다.") from e
     db.refresh(user)
     return user
+
+
+def register(db: Session, *, username: str, email: str, password: str) -> User:
+    """회원가입 — 일반 사용자(role=user)를 만든다. ALLOW_SIGNUP 이 꺼져 있으면 "signup_disabled"(403).
+
+    역할은 인자로 받지 않는다 — 가입 경로로는 관리자가 만들어지지 않는다(관리자는 시드·CLI·콘솔의 권한 변경).
+    가입은 아이디·이메일의 사용 여부를 응답으로 알려 줄 수밖에 없다(로그인과 달리 감출 수 없다).
+    대량 가입·탐침은 앞단 프록시의 IP 단위 요청 제한으로 막는다(§21).
+    """
+    if not get_settings().allow_signup:
+        raise ServiceError("signup_disabled", "회원가입을 받지 않습니다.")
+    user = create_user(db, username=username, password=password, email=email)
+    audit.info("회원가입: username=%r user_id=%s", user.username, user.id)
+    return user
+
+
+def change_password(
+    db: Session, user: User, *, current_password: str, new_password: str, keep_session_id: int
+) -> int:
+    """본인 비밀번호 변경 — 현재 비밀번호를 확인하고, **지금 쓰는 세션만 남기고** 나머지를 폐기한다.
+
+    다른 기기의 세션을 남기면 비밀번호 변경의 목적(유출 자격증명 차단)이 달성되지 않는다.
+    폐기한 세션 수를 돌려준다. 실패는 ServiceError("password_not_set" | "invalid_current_password" | "same_password").
+    """
+    from app.services import session_service  # 순환 import 방지(session_service → user 모델)
+
+    validate_new_password(new_password)
+    if user.hashed_password is None:
+        # SSO 전용 계정 — 확인할 현재 비밀번호가 없다. 비밀번호 설정 경로는 SSO 도입 때 따로 만든다.
+        raise ServiceError("password_not_set", "비밀번호가 설정되지 않은 계정입니다.")
+    if not verify_password(current_password, user.hashed_password):
+        audit.info("비밀번호 변경 실패(현재 비밀번호 불일치): user_id=%s", user.id)
+        raise ServiceError("invalid_current_password", "현재 비밀번호가 올바르지 않습니다.")
+    if verify_password(new_password, user.hashed_password):
+        raise ServiceError("same_password", "새 비밀번호가 현재 비밀번호와 같습니다.")
+    user.hashed_password = hash_password(new_password)
+    revoked = session_service.revoke_all_for_user(
+        db, user.id, commit=False, except_session_id=keep_session_id
+    )
+    db.commit()
+    audit.info("비밀번호 변경 — 다른 세션 폐기: user_id=%s revoked=%s", user.id, revoked)
+    return revoked
 
 
 # ---------------------------------------------------------------------------
@@ -316,8 +370,11 @@ def authenticate(db: Session, username: str, password: str, *, client_ip: str | 
     ip_key = client_ip_key(client_ip)
     global_locked_by_me = _reserve_or_raise(db, username, ip_key)
     user = get_by_username(db, username)
-    hashed = user.hashed_password if user is not None else dummy_password_hash()
-    password_ok = verify_password(password, hashed)
+    # 비밀번호 없는 계정(SSO 전용, hashed_password NULL)도 미존재 계정처럼 더미 해시로 1회 검증하고
+    # 결과와 무관하게 거부한다 — 응답·시간으로 "비밀번호 없는 계정" 임이 드러나지 않는다.
+    has_password = user is not None and user.hashed_password is not None
+    hashed = user.hashed_password if has_password else dummy_password_hash()
+    password_ok = verify_password(password, hashed) and has_password
     if user is None or not password_ok:
         logger.info("로그인 실패(자격증명 불일치): username=%r client_ip=%r", username, ip_key)
         audit.info("로그인 실패: username=%r client_ip=%r", username, ip_key)
