@@ -16,6 +16,10 @@
 
 Start with a staff portal, a back office or a small operations dashboard. The generated app already has a public home page and an admin area. You can sign in, publish an announcement and see it on the home page before writing any application code.
 
+[![The announcement editor in a generated Orders app, with publishing controls and file attachments](https://flask.socialofpeach.com/static/img/demo/editor.png)](https://flask.socialofpeach.com/en/demo)
+
+[Try the admin demo](https://flask.socialofpeach.com/en/demo) to explore the dashboard and user management screens, then publish and pin a sample announcement in your browser. No sign-in required.
+
 | Included | What it does |
 | --- | --- |
 | Authentication | Stores sessions in PostgreSQL, limits failed logins and lets admins revoke sessions |

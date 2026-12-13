@@ -35,6 +35,12 @@ git clone https://github.com/al8bright/flask-starter.git && cd flask-starter
 ./scaffold.sh --name MyProject --target ~/work/MyProject     # Windows: .\scaffold.ps1 -Name MyProject -Target C:\work\MyProject
 ```
 
+### 관리자 화면 미리보기
+
+[![Orders 앱의 공지 편집기와 게시 설정, 파일 첨부 화면](https://flask.socialofpeach.com/static/img/demo/editor.png)](https://flask.socialofpeach.com/demo)
+
+스타터로 생성한 Orders 앱에 예시 데이터를 넣어 캡처했다. [관리자 데모](https://flask.socialofpeach.com/demo)에서 대시보드와 사용자 관리 화면을 살펴보고 로그인 없이 공지 게시와 상단 고정을 체험할 수 있다.
+
 ### 왜 쓰나
 
 새 업무 시스템을 시작할 때마다 로그인, 관리자 화면, 마이그레이션, CSRF·CSP, CI 를 다시 짜는 데 며칠이 든다. flask-starter 는 그 부분을 **검증된 골격**으로 한 번에 만들어 주고, 바로 도메인 기능부터 시작하게 한다.
