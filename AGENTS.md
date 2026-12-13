@@ -20,14 +20,15 @@
 | `skeleton/app/` 의 공통 계층 | `config.py`·`cli.py`·`core/`·`db/`·`models/`·`schemas/`·`services/` 와 `skeleton/alembic/` — `fastpg-vite` 의 `skeleton/backend/` 에서 **파일 그대로 복사**한 것(아래 「공통 계층」) |
 | `skeleton/.claude/skills/` | 생성 프로젝트용 작업 스킬 — 이 저장소에서도 `skeleton/` 을 고칠 때 참고한다(특히 `stack-versions`) |
 | `skeleton/.github/` | 생성 프로젝트 CI(`workflows/ci.yml`)·PS 5.1 구문 검사 스크립트·PR 템플릿 |
-| `.github/` | 이 템플릿 저장소의 CI(`workflows/template-ci.yml`)와 같은 PS 5.1 구문 검사 스크립트 |
+| `.github/` | 이 템플릿 저장소의 CI(`workflows/template-ci.yml`)와 같은 PS 5.1 구문 검사 스크립트, 소개 이미지와 릴리스 노트 초안 |
 | `tools/` | 점검 도구(`check_projects.py` 생성 프로젝트 점검, `check_common_layer.py` 공통 계층 동일성)와 단위 테스트. 스캐폴드 시 복사되지 않는다 |
 | `docs/` | 템플릿 문서 — 검토 기록(`reviews/`)·보관 기록(`archive/`). 스캐폴드 시 복사되지 않는다. 작성 규칙은 [`docs/README.md`](docs/README.md) |
 | `TODO.md` | 재개발 작업 계획(작업 중에만 둔다 — 아래 「문서 갱신」) |
 | `CHANGELOG.md` | 템플릿 변경 이력 |
-| `LICENSE` · `SECURITY.md` | 템플릿 라이선스(MIT — 생성 프로젝트는 README 「라이선스」의 MIT-0) · 보안 정책(비공개 취약점 제보) |
-| `README.md` | 템플릿 사용법·버전 고정 정책·검증 상태 |
-| `README.en.md` | 영문 소개·설치·관리자 화면 사용법. 설치 절차가 바뀌면 한국어 안내와 함께 갱신한다 |
+| `LICENSE` · `SECURITY.md` | 템플릿 라이선스(MIT — 생성 프로젝트는 README.ko.md 「라이선스」의 MIT-0) · 보안 정책(비공개 취약점 제보) |
+| `README.md` | 영문 소개·설치·관리자 화면 사용법. 설치 절차가 바뀌면 한국어 안내와 함께 갱신한다 |
+| `README.ko.md` | 한국어 사용법·버전 고정 정책·검증 상태 |
+| `README.en.md` | 기존 영문 안내에서 기본 README로 연결한다 |
 
 템플릿 CI(`template-ci.yml`)는 push 이후 도는 사후 안전망이다. 커밋 전 게이트는 아래 「검증 절차」다.
 공통 계층 동일성은 원본 저장소가 비공개라 CI 에서 검사하지 않는다 — 로컬에서 `tools/check_common_layer.py` 로 확인한다.
@@ -50,7 +51,7 @@
 - 규칙(기준)이 바뀌면 `skeleton/ARCHITECTURE.md`(+ 필요 시 `skeleton/AGENTS.md`)를 고치고, ★핵심 MUST 요약을 최신으로 유지한다.
 - 기능·설정을 제거하면 관련 이름을 저장소 전체에서 검색해 코드 주석·env 선언·문서 서술까지 함께 정리한다.
 - htmx·Tailwind CLI 처럼 저장소에 들이는 외부 바이너리·스크립트는 버전을 `skeleton/scripts/versions.env` 에 기록하고 무결성(SHA-256·npm integrity)을 확인한 것만 쓴다(`stack-versions` 스킬 §5-2).
-  `skeleton/` 에 벤더링하는 외부 코드는 생성 프로젝트에 고지 의무를 지우지 않는 라이선스(0BSD·MIT-0 등)인지 확인하고, 고지가 필요하면 루트 README 「라이선스」 표와 생성 프로젝트 README 에 함께 기록한다.
+  `skeleton/` 에 벤더링하는 외부 코드는 생성 프로젝트에 고지 의무를 지우지 않는 라이선스(0BSD·MIT-0 등)인지 확인하고, 고지가 필요하면 루트 README.ko.md 「라이선스」 표와 생성 프로젝트 README 에 함께 기록한다.
 
 ### 공통 계층
 
@@ -121,10 +122,10 @@ macOS / Linux: `./scaffold.sh --name tmp --target <임시 경로> --skip-db --sk
 
 ## 문서 갱신
 
-- 버전·동작이 바뀌면 함께 고친다 — 루트 `README.md` 「버전 고정 정책」·검증 상태, `skeleton/README.md` 버전 표, `skeleton/ARCHITECTURE.md` §2, 관련 스킬(`stack-versions` §3), 루트 `CHANGELOG.md`.
-- 루트 `README.md` 「검증 상태」는 특정 시점의 기록이다. 새 검증 결과는 CHANGELOG 또는 `docs/reviews/` 에 남긴다.
+- 버전·동작이 바뀌면 함께 고친다 — 루트 `README.ko.md` 「버전 고정 정책」·검증 상태, `skeleton/README.md` 버전 표, `skeleton/ARCHITECTURE.md` §2, 관련 스킬(`stack-versions` §3), 루트 `CHANGELOG.md`.
+- 루트 `README.ko.md` 「검증 상태」는 특정 시점의 기록이다. 새 검증 결과는 CHANGELOG 또는 `docs/reviews/` 에 남긴다.
 - 기술 선택을 검토했으면 `docs/reviews/YYYY-MM-DD-<영문-주제>.md` 로 남기고 `docs/README.md` 목차에 추가한다(작성 규칙은 `docs/README.md`).
-- 파일·폴더 구조가 바뀌면 루트 `README.md` 의 저장소 구조와 이 파일의 「저장소 구조」 표를 고친다.
+- 파일·폴더 구조가 바뀌면 루트 `README.ko.md` 의 저장소 구조와 이 파일의 「저장소 구조」 표를 고친다.
 - 문서·스킬 서술은 해당 코드·스크립트를 읽어 확인한 뒤 쓴다. 확인할 수 없는 서술은 고치지 않고 보고에 남긴다.
 - 지침·스킬에 테스트 건수·줄 번호처럼 자주 바뀌는 값을 쓰지 않는다(검증 기록·CHANGELOG 는 시점 기록이라 예외).
 - 템플릿 작업 계획 문서(`TODO.md`)는 작업 중에만 둔다. 끝나면 결과를 CHANGELOG·검토 기록에 옮기고 삭제한다(생성 프로젝트의 `PLAN.md` 는 대상이 아니다).
