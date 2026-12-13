@@ -1,7 +1,50 @@
-# Flask + Jinja + PostgreSQL 프로젝트 스타터 템플릿
+<p align="center">
+  <a href="https://flask.socialofpeach.com"><img src="https://flask.socialofpeach.com/static/img/og-image.png" alt="flask-starter — 명령 한 줄로 Flask + PostgreSQL 업무 시스템을 생성하는 스타터" width="720"></a>
+</p>
 
-신규 프로젝트를 **스크립트 한 번**으로 만든다.
-생성물의 기준(아키텍처·룰)의 원본(SSOT)은 이 폴더다.
+<h1 align="center">flask-starter</h1>
+
+<p align="center">
+  <b>명령 한 줄로 로그인 · 관리자 화면 · 공지 · DB 마이그레이션 · CI 를 갖춘 Flask + PostgreSQL 프로젝트를 만든다.</b><br>
+  Node·npm 빌드 없이 Python 만으로.
+</p>
+
+<p align="center">
+  <a href="https://flask.socialofpeach.com">홈페이지</a> ·
+  <a href="https://flask.socialofpeach.com/architecture">시스템 구성</a> ·
+  <a href="https://flask.socialofpeach.com/compare">스택 비교</a> ·
+  <a href="#사용법--os별-스크립트">빠른 시작</a> ·
+  <a href="https://flask.socialofpeach.com/en/">English</a> ·
+  <a href="https://flask.socialofpeach.com/ja/">日本語</a>
+</p>
+
+<p align="center">
+  <img alt="라이선스 MIT" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="Python 3.13 이상" src="https://img.shields.io/badge/python-3.13%2B-3776AB">
+  <img alt="Flask 3" src="https://img.shields.io/badge/Flask-3-000">
+  <img alt="PostgreSQL 16 이상 권장" src="https://img.shields.io/badge/PostgreSQL-16%2B-4169E1">
+</p>
+
+```bash
+git clone https://github.com/al8bright/flask-starter.git && cd flask-starter
+./scaffold.sh --name MyProject --target ~/work/MyProject     # Windows: .\scaffold.ps1 -Name MyProject -Target C:\work\MyProject
+```
+
+### 왜 쓰나
+
+새 업무 시스템을 시작할 때마다 로그인, 관리자 화면, 마이그레이션, CSRF·CSP, CI 를 다시 짜는 데 며칠이 든다. flask-starter 는 그 부분을 **검증된 골격**으로 한 번에 만들어 주고, 바로 도메인 기능부터 시작하게 한다.
+
+- **바로 동작하는 앱** — DB 세션 로그인(시도 제한 포함), 관리자 대시보드·사용자·세션 관리, 공지(편집기·첨부)·배너·업로드
+- **가벼운 스택** — Flask 3 + Jinja 서버 렌더링, htmx 는 선택적 보강, Tailwind CSS v4 standalone CLI. `node_modules` 없음
+- **안전한 기본값** — 전역 CSRF, `script-src 'self'` CSP, httpOnly·SameSite 쿠키, 해시 고정 의존성(`requirements.lock`)
+- **운영까지** — Alembic 마이그레이션, pytest + ruff, GitHub Actions CI, systemd·nginx 배포 예시
+- **AI 에이전트 친화** — `AGENTS.md`·`ARCHITECTURE.md` 와 작업 스킬 5종이 함께 생성되어 Claude Code·Codex·Cursor 가 같은 규칙으로 작업한다
+
+**맞는 경우**: 관리 화면·사내 시스템·폼과 목록 위주의 서비스, 소규모 팀. **맞지 않는 경우**: 클라이언트 상태가 많은 SPA, 모바일 앱과 API 를 공유해야 하는 서비스.
+
+## 저장소 구조
+
+생성물의 기준(아키텍처·룰)의 원본(SSOT)은 이 저장소다.
 
 ```
 flask-starter/
