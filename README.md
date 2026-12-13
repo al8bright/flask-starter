@@ -1,4 +1,8 @@
 <p align="center">
+  <strong>한국어</strong> · <a href="README.en.md"><strong>English README</strong></a> · <a href="https://flask.socialofpeach.com/en/quickstart">English quickstart</a>
+</p>
+
+<p align="center">
   <a href="https://flask.socialofpeach.com"><img src="https://flask.socialofpeach.com/static/img/og-image.png" alt="flask-starter — 명령 한 줄로 Flask + PostgreSQL 업무 시스템을 생성하는 스타터" width="720"></a>
 </p>
 
@@ -13,7 +17,8 @@
   <a href="https://flask.socialofpeach.com">홈페이지</a> ·
   <a href="https://flask.socialofpeach.com/architecture">시스템 구성</a> ·
   <a href="https://flask.socialofpeach.com/compare">스택 비교</a> ·
-  <a href="#사용법--os별-스크립트">빠른 시작</a> ·
+  <a href="https://flask.socialofpeach.com/quickstart">빠른 시작</a> ·
+  <a href="#사용법--os별-스크립트">OS별 명령</a> ·
   <a href="https://flask.socialofpeach.com/en/">English</a> ·
   <a href="https://flask.socialofpeach.com/ja/">日本語</a>
 </p>
@@ -53,7 +58,8 @@ flask-starter/
 ├── LICENSE                 # MIT — 템플릿 자체. 생성 프로젝트는 MIT-0(아래 「라이선스」)
 ├── SECURITY.md             # 보안 정책 — 취약점은 비공개 제보로
 ├── .github/                # 이 템플릿 저장소 자체의 CI (workflows/template-ci.yml · scripts/ PS 5.1 구문 검사) · dependabot.yml
-├── README.md               # (이 파일)
+├── README.md               # 한국어 사용법과 템플릿 관리 기준(이 파일)
+├── README.en.md            # 영문 소개·설치·관리자 화면 사용법
 ├── AGENTS.md / CLAUDE.md   # 이 템플릿 저장소 작업용 AI 에이전트 지침 (생성 프로젝트용은 skeleton/ 안)
 ├── CHANGELOG.md            # 템플릿 변경 이력
 ├── TODO.md                 # 재개발 작업 계획 (작업 중에만 둔다)

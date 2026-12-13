@@ -27,6 +27,7 @@
 | `CHANGELOG.md` | 템플릿 변경 이력 |
 | `LICENSE` · `SECURITY.md` | 템플릿 라이선스(MIT — 생성 프로젝트는 README 「라이선스」의 MIT-0) · 보안 정책(비공개 취약점 제보) |
 | `README.md` | 템플릿 사용법·버전 고정 정책·검증 상태 |
+| `README.en.md` | 영문 소개·설치·관리자 화면 사용법. 설치 절차가 바뀌면 한국어 안내와 함께 갱신한다 |
 
 템플릿 CI(`template-ci.yml`)는 push 이후 도는 사후 안전망이다. 커밋 전 게이트는 아래 「검증 절차」다.
 공통 계층 동일성은 원본 저장소가 비공개라 CI 에서 검사하지 않는다 — 로컬에서 `tools/check_common_layer.py` 로 확인한다.
