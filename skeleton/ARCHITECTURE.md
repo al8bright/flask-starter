@@ -39,6 +39,7 @@
 - **SHOULD**: 특별한 사유가 없으면 따른다. 벗어나면 §22 「프로젝트 고유 결정(예외)」에 사유를 남긴다.
 - **MAY**: 프로젝트 성격에 따라 선택한다.
 - 본 가이드와 프로젝트의 추가 문서(`docs/` 등)가 충돌하면 **본 가이드 우선**이다.
+- 에이전트는 [목표와 검증](AGENTS.md#목표와-검증)에 따라 완료 조건과 허용 범위를 확인하고 실제 결과를 근거로 보고한다.
 - 예외(프로젝트 고유 결정)는 **§22 한 곳에만** 기록한다. `AGENTS.md` 는 그 절을 링크만 한다.
 
 ---
@@ -657,7 +658,7 @@ def _clear_settings_cache():
 원칙:
 - 커밋·push 전에 로컬에서 `pip check`·`ruff check`·`pytest` 를 통과시킨다. 템플릿·CSS·htmx 를 바꿨으면 CSS 를 빌드하고 브라우저에서 화면과 콘솔(CSP 위반 없음)을 확인한다. 실패했거나 확인하지 않은 변경은 push 하지 않는다.
 - CI(`.github/workflows/ci.yml`)는 `main` push 와 `main` 대상 PR 마다 Ubuntu·Windows 테스트, CSS 빌드(SHA-256 검증 포함), PostgreSQL 마이그레이션 왕복, PowerShell 5.1 구문 검사, lock 정합 검사, `pip-audit`(경고성)를 돈다. 매주 정기 실행(lock·audit)도 있다 — 커밋이 없어도 새 취약점이 드러난다. 액션은 커밋 SHA, `postgres` 이미지는 digest 로 고정하고 Dependabot(`.github/dependabot.yml`)이 갱신 PR 을 연다. CI 가 실패하면 되돌리거나 바로 고치는 커밋을 올린다.
-- AI 에이전트는 **사용자가 요청할 때만** 커밋·push 한다.
+- AI 에이전트는 [목표와 검증](AGENTS.md#목표와-검증)의 작업 권한을 따른다. 커밋과 푸시는 각각 사용자가 요청한 범위에서만 진행한다.
 
 기본 흐름(단독 개발은 `main` 직접 커밋, 브랜치·PR 은 선택), push 전 검증 명령, 브랜치·PR 을 쓰는 기준, 협업자가 생겼을 때의 전환은 **[`pr-workflow` 스킬](.claude/skills/pr-workflow/SKILL.md) 한 곳**에 둔다. PR 본문 양식은 `.github/pull_request_template.md` 다.
 
